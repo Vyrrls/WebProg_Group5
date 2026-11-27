@@ -1,0 +1,50 @@
+// Theme: pastel pink/blue. Override Bootstrap variables BEFORE importing it.
+$pink: #f2d1f1;
+$pink-dark: #d99ad7;
+$blue: #c5e8f5;
+$blue-dark: #a9dbee;
+
+$font-family-sans-serif: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$body-color: #333;
+
+@import 'bootstrap/scss/bootstrap';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+.navbar-pink {
+    background: $pink;
+    .nav-link { color: #444; }
+}
+
+// Bootstrap 5.3 buttons are driven by --bs-btn-* variables, so a custom colour is just these.
+@mixin btn-colour($bg, $hover) {
+    --bs-btn-color: #222;
+    --bs-btn-bg: #{$bg};
+    --bs-btn-border-color: #{$bg};
+    --bs-btn-hover-color: #222;
+    --bs-btn-hover-bg: #{$hover};
+    --bs-btn-hover-border-color: #{$hover};
+    --bs-btn-active-color: #222;
+    --bs-btn-active-bg: #{$hover};
+    --bs-btn-active-border-color: #{$hover};
+    --bs-btn-disabled-color: #222;
+    --bs-btn-disabled-bg: #{$bg};
+    --bs-btn-disabled-border-color: #{$bg};
+}
+
+.btn-pink { @include btn-colour($pink, $pink-dark); }
+.btn-blue { @include btn-colour($blue, $blue-dark); }
+
+.card { background: #f8f9fa; }
+
+.product-img { height: 200px; object-fit: cover; width: 100%; }
+.detail-img { max-height: 400px; object-fit: cover; width: 100%; }
+
+.img-placeholder {
+    height: 200px;
+    background: linear-gradient(135deg, $pink, $blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #fff;
+}
