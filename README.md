@@ -65,5 +65,3 @@ Tests run on an in-memory SQLite database, so they don't touch your MySQL data.
 - `resources/views`: Blade templates
 - `resources/sass/app.scss`: Bootstrap theme (pink and blue)
 - `routes/web.php`: all routes
-
-See `Documentation.docx` for the full page-by-page documentation.
