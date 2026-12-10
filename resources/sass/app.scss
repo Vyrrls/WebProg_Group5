@@ -15,7 +15,6 @@ $body-color: #333;
     .nav-link { color: #444; }
 }
 
-// Bootstrap 5.3 buttons are driven by --bs-btn-* variables, so a custom colour is just these.
 @mixin btn-colour($bg, $hover) {
     --bs-btn-color: #222;
     --bs-btn-bg: #{$bg};

@@ -20,7 +20,7 @@ class AuthController extends Controller
         $field = filter_var($data['login'], FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
         if (! Auth::attempt([$field => $data['login'], 'password' => $data['password']])) {
-            return back()->withErrors(['login' => 'Wrong email/username or password.'])->onlyInput('login');
+            return back()->withErrors(['login' => 'Email/username or password is incorrect.'])->onlyInput('login');
         }
 
         $request->session()->regenerate();

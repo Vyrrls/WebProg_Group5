@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'TokAPedia')</title>
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    <style>
+        body {
+            min-height: 100vh;
+            padding-bottom: 220px;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+            url('{{ asset('images/sanrio-bg.jpg') }}') center / cover no-repeat fixed;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
 </head>
 <body>
 @php $user = auth()->user(); @endphp
